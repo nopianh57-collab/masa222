@@ -1,11 +1,17 @@
 import StatusBadge from '../components/StatusBadge.jsx'
 import { formatPrice } from '../data/products.js'
 import { computeOrderTotals } from '../data/orderTotals.js'
+import { todayISO } from './filters.js'
 
 export const ORDER_STATUSES = ['Menunggu', 'Disetujui', 'Selesai', 'Ditolak', 'Dibatalkan']
 export const ORDER_PENDING = 'Menunggu'
 export const ORDER_APPROVED = 'Disetujui'
-export const FALLBACK_ORDER_DATE = new Date().toISOString().slice(0, 10)
+
+// Dihitung saat dipakai, bukan saat modul dimuat, supaya pesanan baru tetap
+// memakai tanggal hari ini walau dashboard dibuka melewati tengah malam.
+export function todayOrderDate() {
+  return todayISO()
+}
 
 export function newOrderId() {
   return 'W' + Math.floor(1000000000 + Math.random() * 8999999999)
@@ -47,7 +53,7 @@ export function toOrderDraft(order) {
       }
     : {
         id: newOrderId(),
-        date: FALLBACK_ORDER_DATE,
+        date: '',
         status: ORDER_PENDING,
         subtotal: 0,
         total: 0,

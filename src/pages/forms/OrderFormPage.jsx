@@ -4,6 +4,7 @@ import { useStore } from '../../context/StoreContext.jsx'
 import FormPage from '../../components/FormPage.jsx'
 import Field from '../../components/Field.jsx'
 import FieldGrid from '../../components/FieldGrid.jsx'
+import { useFeedback } from '../../components/FeedbackProvider.jsx'
 import { formatPrice } from '../../data/products.js'
 import { computeOrderTotals } from '../../data/orderTotals.js'
 import { PROMO_STATE_LABEL, normalizePromoCode, usablePromos } from '../../data/promos.js'
@@ -17,10 +18,10 @@ import { fileToProofDataUrl } from '../../utils/imageUpload.js'
 import { waLink } from '../../data/brand.js'
 import { copyText } from '../../utils/clipboard.js'
 import {
-  FALLBACK_ORDER_DATE,
   ORDER_STATUSES,
   createUniqueOrderId,
   toOrderDraft,
+  todayOrderDate,
 } from '../../utils/orderUtils.jsx'
 import usePageTitle from '../../hooks/usePageTitle.js'
 import { DASHBOARD_PATHS as D, dashboardPath } from '../../routes/paths.js'
@@ -32,6 +33,7 @@ const EMPTY_ORDER = toOrderDraft(null)
 export default function OrderFormPage() {
   const { id } = useParams()
   const { orders, clients, promos, templates, settings, saveOrder } = useStore()
+  const { notify } = useFeedback()
   const navigate = useNavigate()
   const editing = Boolean(id)
   const [draft, setDraft] = useState(null)
@@ -45,10 +47,10 @@ export default function OrderFormPage() {
 
   useEffect(() => {
     setDraft((prev) => {
-      if (!id) return prev ?? { ...EMPTY_ORDER, id: createUniqueOrderId(orders) }
+      if (!id) return prev ?? { ...EMPTY_ORDER, id: createUniqueOrderId(orders), date: todayOrderDate() }
       if (prev && prev.id === id) return prev
       const found = orders.find((order) => order.id === id)
-      return found ? toOrderDraft(found) : { ...EMPTY_ORDER, id }
+      return found ? toOrderDraft(found) : { ...EMPTY_ORDER, id, date: todayOrderDate() }
     })
   }, [id, orders])
 
@@ -197,7 +199,7 @@ export default function OrderFormPage() {
     const nextOrder = {
       ...draft,
       id: editing ? id : orderId,
-      date: draft.date || FALLBACK_ORDER_DATE,
+      date: draft.date || todayOrderDate(),
       status: draft.status,
       subtotal,
       total: totals.total,
@@ -231,6 +233,10 @@ export default function OrderFormPage() {
 
     try {
       await saveOrder(nextOrder)
+      notify(
+        editing ? `Pesanan ${nextOrder.id} diperbarui.` : `Pesanan ${nextOrder.id} disimpan.`,
+        { tone: 'success' },
+      )
       navigate(backTo)
     } catch (saveError) {
       setError(saveError?.message || 'Pesanan gagal disimpan.')
@@ -241,7 +247,11 @@ export default function OrderFormPage() {
     <FormPage
       eyebrow="Pesanan & invoice"
       title={editing ? 'Ubah pesanan' : 'Tambah pesanan'}
-      subtitle="Lengkapi data pesanan, pengantin, promo, dan pelunasan. ID pesanan baru dibuat otomatis."
+      subtitle={
+        editing
+          ? 'Perbarui data pesanan, pengantin, promo, dan pelunasan. ID pesanan tidak dapat diubah.'
+          : 'Lengkapi data pesanan, pengantin, promo, dan pelunasan. ID pesanan baru dibuat otomatis.'
+      }
       backTo={backTo}
       onSubmit={handleSubmit}
       submitLabel={editing ? 'Simpan perubahan' : 'Simpan pesanan'}

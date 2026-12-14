@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import ModalShell, { ModalCloseButton } from '../ModalShell.jsx'
-import InvoiceDocument from '../InvoiceDocument.jsx'
+import InvoiceStage from '../InvoiceStage.jsx'
 import Icon from '../Icon.jsx'
 import { formatPrice } from '../../data/products.js'
 import { computeOrderTotals } from '../../data/orderTotals.js'
@@ -76,16 +76,15 @@ export default function SettlementChatModal({ open, order, profile, settings, on
             <strong>{formatPrice(money.remaining)}</strong>
           </p>
 
-          <div className="settlement-chat__stage">
-            <InvoiceDocument
-              id="settlement-bill-doc"
-              order={{ ...order, discountAmount: money.discount }}
-              profile={profile}
-              bank={settings?.bank ?? {}}
-              noteBody={billText}
-              brandName={BUSINESS_NAME}
-            />
-          </div>
+          <InvoiceStage
+            className="settlement-chat__stage"
+            id="settlement-bill-doc"
+            order={{ ...order, discountAmount: money.discount }}
+            profile={profile}
+            bank={settings?.bank ?? {}}
+            noteBody={billText}
+            brandName={BUSINESS_NAME}
+          />
 
           <div className="settlement-chat__grid">
             <section className="panel" aria-label="Pesan tagihan">

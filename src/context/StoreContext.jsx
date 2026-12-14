@@ -573,53 +573,6 @@ export function StoreProvider({ children }) {
     [orders],
   )
 
-  const settleOrder = useCallback(
-    async (id, settlement, by) => {
-      const current = orders.find((order) => order.id === id)
-      if (!current) return false
-
-      const nextSettlement = {
-        amount: Math.max(0, Number(settlement.amount) || 0),
-        date: settlement.date || new Date().toISOString().slice(0, 10),
-        proof: settlement.proof || null,
-      }
-      const totals = computeOrderTotals({
-        subtotal: current.subtotal ?? current.total,
-        discount: current.promo?.discount ?? 0,
-        settlement: nextSettlement,
-      })
-      const nextStatus = totals.remaining === 0 ? 'Selesai' : 'Disetujui'
-
-      const prepared = await prepareAssets(
-        {
-          ...current,
-          subtotal: totals.subtotal,
-          total: totals.total,
-          totals,
-          settlement: nextSettlement,
-          status: nextStatus,
-          statusLog: [
-            ...(current.statusLog ?? []),
-            {
-              status: nextStatus,
-              at: new Date().toISOString(),
-              by: by || 'Admin',
-              reason: 'Pelunasan dan bukti transfer dicatat',
-            },
-          ],
-        },
-        'orders',
-      )
-
-      const { error } = await supabase.from('orders').upsert(orderPayload(prepared))
-      assertOk('orders', error)
-
-      setOrders((prev) => prev.map((order) => (order.id === id ? prepared : order)))
-      return true
-    },
-    [orders],
-  )
-
   // Setujui pesanan: ubah status lalu buat/perbarui klien dari data pengantin.
   const approveOrder = useCallback(
     async (id, by) => {
@@ -694,26 +647,6 @@ export function StoreProvider({ children }) {
     const { error } = await supabase.from('templates').delete().eq('id', id)
     assertOk('templates', error)
     setTemplates((prev) => prev.filter((item) => item.id !== id))
-  }, [])
-
-  const saveClient = useCallback(
-    async (client) => {
-      const next = await prepareAssets(client, 'clients')
-      const { error } = await supabase.from('clients').upsert(clientPayload(next))
-      assertOk('clients', error)
-      setClients((prev) =>
-        prev.some((item) => item.id === next.id)
-          ? prev.map((item) => (item.id === next.id ? next : item))
-          : [next, ...prev],
-      )
-    },
-    [],
-  )
-
-  const deleteClient = useCallback(async (id) => {
-    const { error } = await supabase.from('clients').delete().eq('id', id)
-    assertOk('clients', error)
-    setClients((prev) => prev.filter((item) => item.id !== id))
   }, [])
 
   const saveExpense = useCallback(
@@ -1172,12 +1105,9 @@ export function StoreProvider({ children }) {
       deleteOrder,
       setOrderStatus,
       approveOrder,
-      settleOrder,
       logSettlementChat,
       saveTemplate,
       deleteTemplate,
-      saveClient,
-      deleteClient,
       saveExpense,
       deleteExpense,
       resetAll,
@@ -1231,12 +1161,9 @@ export function StoreProvider({ children }) {
       deleteOrder,
       setOrderStatus,
       approveOrder,
-      settleOrder,
       logSettlementChat,
       saveTemplate,
       deleteTemplate,
-      saveClient,
-      deleteClient,
       saveExpense,
       deleteExpense,
       resetAll,

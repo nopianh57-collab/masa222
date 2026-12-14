@@ -1990,10 +1990,25 @@
 .settlement-chat__stage {
   overflow: auto;
   overscroll-behavior: contain;
-  max-height: 46vh;
   padding: 20px;
   border-radius: 12px;
   background: var(--bg-secondary);
+}
+
+/* Invoice A4 bisa lebih lebar/tinggi dari dialog. Bingkainya diskalakan
+   mengikuti lebar wadah agar seluruh dokumen terlihat utuh (tidak terpotong). */
+.invoice-scale {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+}
+
+.invoice-scale__sheet {
+  flex: 0 0 auto;
+  width: 210mm;
+  transform-origin: top center;
 }
 
 .settlement-chat__stage .invoice-sheet {

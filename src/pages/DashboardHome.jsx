@@ -25,7 +25,6 @@ import { inDateRange } from '../utils/filters.js'
 
 const QUICK_LINKS = [
   { to: dashboardPath(D.orders), title: 'Pesanan', note: 'Verifikasi bukti transfer dan invoice.' },
-  { to: dashboardPath(D.clients), title: 'Klien', note: 'Kontak yang tersinkron dengan pesanan.' },
   { to: dashboardPath(D.finance), title: 'Keuangan', note: 'Pemasukan dan pengeluaran usaha.' },
   { to: dashboardPath(D.packages), title: 'Kelola paket', note: 'Atur harga, isi, dan gambar paket.' },
   { to: dashboardPath(D.projects), title: 'Kelola Acara', note: 'Perbarui dokumentasi acara.' },

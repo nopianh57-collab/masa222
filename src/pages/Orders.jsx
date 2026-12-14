@@ -21,7 +21,6 @@ import OrderCheckoutModal from '../components/orders/OrderCheckoutModal.jsx'
 import OrderProofModal from '../components/orders/OrderProofModal.jsx'
 import SettlementChatModal from '../components/orders/SettlementChatModal.jsx'
 import {
-  FALLBACK_ORDER_DATE,
   ORDER_APPROVED,
   ORDER_PENDING,
   ORDER_STATUSES,
@@ -34,10 +33,9 @@ import {
   DASHBOARD_PATHS as D,
   dashboardDetailPath,
   dashboardFormPath,
-  dashboardPath,
 } from '../routes/paths.js'
 import { downloadCsv } from '../utils/csvExport.js'
-import { inDateRange } from '../utils/filters.js'
+import { inDateRange, todayISO } from '../utils/filters.js'
 
 export default function Orders() {
   const {
@@ -158,38 +156,53 @@ export default function Orders() {
     {
       key: 'action',
       label: 'Aksi',
-      render: (order) => (
-        <TableActions>
-          <DetailButton to={dashboardDetailPath(D.orders, order.id)} />
-          {order.status === ORDER_PENDING && (
-            <>
+      render: (order) => {
+        const money = orderFinance(order)
+        // Tagihan pelunasan hanya relevan setelah pembayaran DP disetujui dan
+        // masih ada sisa yang harus ditagih.
+        const canSendBill =
+          (order.status === ORDER_APPROVED || order.status === 'Selesai') && money.remaining > 0
+
+        return (
+          <TableActions>
+            <DetailButton to={dashboardDetailPath(D.orders, order.id)} />
+            <IconAction
+              icon="edit"
+              label="Ubah pesanan"
+              to={dashboardFormPath(D.orders, order.id)}
+            />
+            {order.status === ORDER_PENDING && (
+              <>
+                <IconAction
+                  icon="check"
+                  label="Setujui pembayaran"
+                  variant="primary"
+                  onClick={() => handleApprove(order)}
+                />
+                <IconAction
+                  icon="close"
+                  label="Tolak pesanan"
+                  variant="danger"
+                  onClick={() => handleReject(order)}
+                />
+              </>
+            )}
+            {canSendBill && (
               <IconAction
-                icon="check"
-                label="Setujui pembayaran"
-                variant="primary"
-                onClick={() => handleApprove(order)}
+                icon="message"
+                label="Chat pelunasan"
+                onClick={() => setSettlementFor(order)}
               />
-              <IconAction
-                icon="close"
-                label="Tolak pesanan"
-                variant="danger"
-                onClick={() => handleReject(order)}
-              />
-            </>
-          )}
-          <IconAction
-            icon="message"
-            label="Chat pelunasan"
-            onClick={() => setSettlementFor(order)}
-          />
-          <IconAction
-            icon="trash"
-            label="Hapus pesanan"
-            variant="danger"
-            onClick={() => handleDelete(order)}
-          />
-        </TableActions>
-      ),
+            )}
+            <IconAction
+              icon="trash"
+              label="Hapus pesanan"
+              variant="danger"
+              onClick={() => handleDelete(order)}
+            />
+          </TableActions>
+        )
+      },
     },
   ]
 
@@ -261,10 +274,11 @@ export default function Orders() {
       subtotal: orderTotals.subtotal,
       discount: promo?.discount ?? 0,
     })
+    const orderId = createUniqueOrderId(orders)
     try {
       await saveOrder({
-        id: createUniqueOrderId(orders),
-        date: FALLBACK_ORDER_DATE,
+        id: orderId,
+        date: todayISO(),
         status: newStatus,
         subtotal: orderTotals.subtotal,
         total: total ?? saleTotals.total,
@@ -289,6 +303,7 @@ export default function Orders() {
     setSelected({})
     setAddOns(createAddOnState())
     setCheckoutOpen(false)
+    notify(`Pesanan ${orderId} disimpan.`, { tone: 'success' })
   }
 
   async function handleDelete(order) {
@@ -301,6 +316,7 @@ export default function Orders() {
     if (!ok) return
     try {
       await deleteOrder(order.id)
+      notify(`Pesanan ${order.id} dihapus.`, { tone: 'success' })
     } catch (deleteError) {
       notify(deleteError.message || 'Pesanan gagal dihapus.', { tone: 'error' })
     }
@@ -309,7 +325,7 @@ export default function Orders() {
   async function handleApprove(order) {
     try {
       const ok = await approveOrder(order.id, profile.name)
-      if (ok) navigate(dashboardPath(D.clients))
+      if (ok) notify(`Pembayaran ${order.id} disetujui.`, { tone: 'success' })
     } catch (approveError) {
       notify(approveError.message || 'Pesanan gagal disetujui.', { tone: 'error' })
     }
@@ -327,12 +343,18 @@ export default function Orders() {
     if (reason === null) return
     try {
       await setOrderStatus(order.id, 'Ditolak', profile.name, reason.trim())
+      notify(`Pesanan ${order.id} ditolak.`, { tone: 'success' })
     } catch (rejectError) {
       notify(rejectError.message || 'Pesanan gagal ditolak.', { tone: 'error' })
     }
   }
 
   function handleExportCsv() {
+    if (visibleOrders.length === 0) {
+      notify('Tidak ada pesanan yang bisa diekspor.', { tone: 'error' })
+      return
+    }
+
     downloadCsv(
       'pesanan-masapoto.csv',
       [
@@ -386,13 +408,14 @@ export default function Orders() {
         ]
       }),
     )
+    notify(`${visibleOrders.length} pesanan diekspor ke CSV.`, { tone: 'success' })
   }
 
   return (
     <div className="page">
       <PageHead
         title="Pesanan"
-        subtitle="Buat pesanan dari katalog paket, periksa bukti transfer, lalu setujui pesanan pelanggan. Checkout pelanggan tetap berada di halaman Paket."
+        subtitle="Buat pesanan dari katalog paket atau input manual, periksa bukti transfer, lalu setujui pembayaran. Pesanan yang dikirim pelanggan lewat halaman Paket juga masuk ke daftar ini."
         actions={
           <div className="row-actions">
             <button type="button" className="btn btn--ghost" onClick={handleExportCsv}>
@@ -490,20 +513,22 @@ export default function Orders() {
         />
       )}
 
-      <OrderCheckoutModal
-        open={checkoutOpen}
-        onClose={() => setCheckoutOpen(false)}
-        products={products}
-        selected={selected}
-        onToggleProduct={toggleProduct}
-        onSetQty={setQty}
-        lines={lines}
-        totals={totals}
-        newStatus={newStatus}
-        onChangeStatus={setNewStatus}
-        onAddOnsChange={setAddOns}
-        onSubmit={handleCreateSubmit}
-      />
+      {checkoutOpen && (
+        <OrderCheckoutModal
+          open={checkoutOpen}
+          onClose={() => setCheckoutOpen(false)}
+          products={products}
+          selected={selected}
+          onToggleProduct={toggleProduct}
+          onSetQty={setQty}
+          lines={lines}
+          totals={totals}
+          newStatus={newStatus}
+          onChangeStatus={setNewStatus}
+          onAddOnsChange={setAddOns}
+          onSubmit={handleCreateSubmit}
+        />
+      )}
 
       <OrderProofModal
         preview={preview}

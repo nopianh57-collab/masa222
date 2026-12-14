@@ -5,7 +5,6 @@ describe('isDashboardModalPath', () => {
   it.each([
     '/dashboard/orders/baru',
     '/dashboard/leads/baru',
-    '/dashboard/klien/baru',
     '/dashboard/keuangan/pengeluaran/baru',
     '/dashboard/promo/baru',
     '/dashboard/paket/baru',
@@ -15,7 +14,6 @@ describe('isDashboardModalPath', () => {
     '/dashboard/templates/baru',
     '/dashboard/orders/order-1',
     '/dashboard/leads/lead-1',
-    '/dashboard/klien/client-1',
     '/dashboard/keuangan/pemasukan/income-1',
     '/dashboard/keuangan/pengeluaran/expense-1',
     '/dashboard/promo/promo-1',
@@ -40,7 +38,6 @@ describe('isDashboardModalPath', () => {
   })
 
   it.each([
-    ['/dashboard/klien/baru', '/dashboard/klien'],
     ['/dashboard/keuangan/pemasukan/income-1', '/dashboard/keuangan'],
     ['/dashboard/proyek/project-1/ubah', '/dashboard/proyek'],
   ])('memilih daftar latar untuk %s', (pathname, expected) => {

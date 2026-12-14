@@ -1,5 +1,5 @@
 import ModalShell, { ModalCloseButton } from './ModalShell.jsx'
-import InvoiceDocument from './InvoiceDocument.jsx'
+import InvoiceStage from './InvoiceStage.jsx'
 import Icon from './Icon.jsx'
 import SubmitButton from './SubmitButton.jsx'
 import { printDocument } from '../utils/printDocument.js'
@@ -38,17 +38,16 @@ export default function InvoicePreviewModal({
           disimpan sampai Anda menekan simpan.
         </p>
 
-        <div className="invoice-preview__stage">
-          <InvoiceDocument
-            id="invoice-preview-doc"
-            order={order}
-            profile={profile}
-            products={products}
-            bank={bank}
-            noteBody={noteBody}
-            brandName={brandName}
-          />
-        </div>
+        <InvoiceStage
+          className="invoice-preview__stage"
+          id="invoice-preview-doc"
+          order={order}
+          profile={profile}
+          products={products}
+          bank={bank}
+          noteBody={noteBody}
+          brandName={brandName}
+        />
 
         <div className="modal__actions">
           <button type="button" className="btn btn--ghost" onClick={handlePrint}>

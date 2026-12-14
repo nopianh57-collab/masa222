@@ -1,36 +1,20 @@
-import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHead from './PageHead.jsx'
+import Icon from './Icon.jsx'
 
 // Halaman penuh untuk pratinjau detail (menggantikan modal detail).
-// Struktur DOM sengaja dibuat sama dengan FormPage: kepala halaman, kartu isi,
-// lalu footer aksi melekat di dasar kartu supaya konsisten antar halaman.
+// Semua seksi ditampilkan berurutan dari atas ke bawah (tanpa tab) supaya
+// pembaca tidak perlu berpindah tab untuk melihat isi detail lengkap.
 export default function DetailPage({
   eyebrow,
   title,
   subtitle,
+  backTo,
+  backLabel = 'Kembali',
   sections = [],
   links = [],
   actions = [],
 }) {
-  const [activeSectionIndex, setActiveSectionIndex] = useState(0)
-  const tabRefs = useRef([])
-  const selectedIndex = Math.min(activeSectionIndex, Math.max(sections.length - 1, 0))
-  const activeSection = sections[selectedIndex]
-
-  function handleTabKeyDown(event, index) {
-    let nextIndex
-    if (event.key === 'ArrowRight') nextIndex = (index + 1) % sections.length
-    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + sections.length) % sections.length
-    else if (event.key === 'Home') nextIndex = 0
-    else if (event.key === 'End') nextIndex = sections.length - 1
-    else return
-
-    event.preventDefault()
-    setActiveSectionIndex(nextIndex)
-    tabRefs.current[nextIndex]?.focus()
-  }
-
   return (
     <div className="page detail-page">
       <PageHead
@@ -38,52 +22,44 @@ export default function DetailPage({
         eyebrow={eyebrow}
         title={title}
         subtitle={subtitle}
+        actions={
+          backTo ? (
+            <Link className="btn btn--ghost btn--sm" to={backTo}>
+              <Icon name="arrow-left" size={16} />
+              {backLabel}
+            </Link>
+          ) : undefined
+        }
       />
 
       <section className="panel detail-page__card">
         {sections.length > 0 && (
-          <div className="detail-page__tabs" role="tablist" aria-label="Bagian detail">
+          <div className="detail-page__body">
             {sections.map((section, index) => (
-              <button
+              <section
                 key={section.title ?? index}
-                ref={(element) => { tabRefs.current[index] = element }}
-                id={`detail-tab-${index}`}
-                type="button"
-                role="tab"
-                aria-selected={selectedIndex === index}
-                aria-controls="detail-panel"
-                tabIndex={selectedIndex === index ? 0 : -1}
-                onClick={() => setActiveSectionIndex(index)}
-                onKeyDown={(event) => handleTabKeyDown(event, index)}
+                className="detail-section"
+                aria-labelledby={`detail-section-${index}`}
               >
-                {section.title ?? `Bagian ${index + 1}`}
-              </button>
+                <h3 id={`detail-section-${index}`}>
+                  {section.title ?? `Bagian ${index + 1}`}
+                </h3>
+                {section.items?.length ? (
+                  <table className="detail-table">
+                    <tbody>
+                      {section.items.map((item) => (
+                        <tr key={item.label}>
+                          <th scope="row">{item.label}</th>
+                          <td>{item.value ?? '—'}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                ) : (
+                  <p className="detail-empty">{section.empty ?? 'Tidak ada data.'}</p>
+                )}
+              </section>
             ))}
-          </div>
-        )}
-
-        {activeSection && (
-          <div
-            className="detail-page__body"
-            id="detail-panel"
-            role="tabpanel"
-            aria-labelledby={`detail-tab-${selectedIndex}`}
-            tabIndex={0}
-          >
-            {activeSection.items?.length ? (
-              <table className="detail-table">
-                <tbody>
-                  {activeSection.items.map((item) => (
-                    <tr key={item.label}>
-                      <th scope="row">{item.label}</th>
-                      <td>{item.value ?? '—'}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            ) : (
-              <p className="detail-empty">{activeSection.empty ?? 'Tidak ada data.'}</p>
-            )}
           </div>
         )}
 

@@ -7,7 +7,6 @@ const DashboardHome = lazy(() => import('../pages/DashboardHome.jsx'))
 const Orders = lazy(() => import('../pages/Orders.jsx'))
 const InvoiceA4 = lazy(() => import('../pages/InvoiceA4.jsx'))
 const LeadsAdmin = lazy(() => import('../pages/LeadsAdmin.jsx'))
-const Clients = lazy(() => import('../pages/Clients.jsx'))
 const Finance = lazy(() => import('../pages/Finance.jsx'))
 const PromoAdmin = lazy(() => import('../pages/PromoAdmin.jsx'))
 const Calendar = lazy(() => import('../pages/Calendar.jsx'))
@@ -21,7 +20,6 @@ const Profile = lazy(() => import('../pages/Profile.jsx'))
 const Settings = lazy(() => import('../pages/Settings.jsx'))
 
 // Halaman penuh form tambah/ubah (pengganti modal).
-const ClientFormPage = lazy(() => import('../pages/forms/ClientFormPage.jsx'))
 const OrderFormPage = lazy(() => import('../pages/forms/OrderFormPage.jsx'))
 const InvoiceFormPage = lazy(() => import('../pages/forms/InvoiceFormPage.jsx'))
 const LeadFormPage = lazy(() => import('../pages/forms/LeadFormPage.jsx'))
@@ -35,7 +33,6 @@ const EventLinkFormPage = lazy(() => import('../pages/forms/EventLinkFormPage.js
 
 // Halaman penuh pratinjau detail (pengganti modal detail).
 const OrderDetailPage = lazy(() => import('../pages/details/OrderDetailPage.jsx'))
-const ClientDetailPage = lazy(() => import('../pages/details/ClientDetailPage.jsx'))
 const LeadDetailPage = lazy(() => import('../pages/details/LeadDetailPage.jsx'))
 const FinanceDetailPage = lazy(() => import('../pages/details/FinanceDetailPage.jsx'))
 const PromoDetailPage = lazy(() => import('../pages/details/PromoDetailPage.jsx'))
@@ -57,10 +54,6 @@ export const dashboardRoutes = [
   { path: D.leadNew, element: <LeadFormPage /> },
   { path: D.leadEdit, element: <LeadFormPage /> },
   { path: D.leadDetail, element: <LeadDetailPage /> },
-  { path: D.clients, element: <Clients /> },
-  { path: D.clientNew, element: <ClientFormPage /> },
-  { path: D.clientEdit, element: <ClientFormPage /> },
-  { path: D.clientDetail, element: <ClientDetailPage /> },
   { path: D.finance, element: <Finance /> },
   { path: D.incomeDetail, element: <FinanceDetailPage kind="income" /> },
   { path: D.expenseNew, element: <ExpenseFormPage /> },
@@ -95,5 +88,6 @@ export const dashboardRoutes = [
   { path: D.settings, element: <Settings /> },
   { path: 'products', element: <Navigate to={dashboardPath(D.packages)} replace /> },
   { path: 'bag', element: <Navigate to={P.packages} replace /> },
+  { path: 'klien/*', element: <Navigate to={dashboardPath(D.orders)} replace /> },
   { path: '*', element: <NotFound /> },
 ]

@@ -25,10 +25,6 @@ export const DASHBOARD_PATHS = Object.freeze({
   leadNew: 'leads/baru',
   leadEdit: 'leads/:id/ubah',
   leadDetail: 'leads/:id',
-  clients: 'klien',
-  clientNew: 'klien/baru',
-  clientEdit: 'klien/:id/ubah',
-  clientDetail: 'klien/:id',
   finance: 'keuangan',
   incomeDetail: 'keuangan/pemasukan/:id',
   expenseNew: 'keuangan/pengeluaran/baru',
@@ -81,11 +77,11 @@ export function dashboardDetailPath(segment, id) {
 }
 
 const dashboardModalRoutePatterns = [
-  /^\/dashboard\/(?:orders|leads|klien|promo|paket|katalog-paket|proyek|link-acara|templates)\/baru$/,
+  /^\/dashboard\/(?:orders|leads|promo|paket|katalog-paket|proyek|link-acara|templates)\/baru$/,
   /^\/dashboard\/keuangan\/pengeluaran\/baru$/,
-  /^\/dashboard\/(?:orders|leads|klien|promo|paket|katalog-paket|proyek|templates)\/[^/]+$/,
+  /^\/dashboard\/(?:orders|leads|promo|paket|katalog-paket|proyek|templates)\/[^/]+$/,
   /^\/dashboard\/keuangan\/(?:pemasukan|pengeluaran)\/[^/]+$/,
-  /^\/dashboard\/(?:orders|leads|klien|promo|paket|katalog-paket|proyek|link-acara|templates)\/[^/]+\/ubah$/,
+  /^\/dashboard\/(?:orders|leads|promo|paket|katalog-paket|proyek|link-acara|templates)\/[^/]+\/ubah$/,
   /^\/dashboard\/keuangan\/pengeluaran\/[^/]+\/ubah$/,
   /^\/dashboard\/orders\/[^/]+\/invoice\/ubah$/,
 ]

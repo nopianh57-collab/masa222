@@ -1486,6 +1486,10 @@ dialog::backdrop {
   border-inline-start-color: var(--danger);
 }
 
+.toast--success {
+  border-inline-start-color: var(--success);
+}
+
 .toast__message {
   flex: 1 1 auto;
   font-size: 14px;

@@ -42,13 +42,19 @@ export function financeSummary(orders = []) {
   for (const order of orders) {
     const money = orderFinance(order)
     summary.total += money.total
+
+    // Pesanan yang ditolak/dibatalkan tidak boleh ikut menambah DP diterima
+    // atau sisa pelunasan: uangnya tidak masuk ke kas.
+    if (order.status === 'Ditolak' || order.status === 'Dibatalkan') {
+      summary.cancelled += money.total
+      continue
+    }
+
     summary.dp += money.dp
     summary.remaining += money.remaining
 
     if (order.status === 'Selesai') summary.settled += money.total
-    else if (order.status === 'Ditolak' || order.status === 'Dibatalkan') {
-      summary.cancelled += money.total
-    } else summary.outstanding += money.remaining
+    else summary.outstanding += money.remaining
   }
 
   return summary

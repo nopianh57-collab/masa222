@@ -26,7 +26,6 @@ const NAV_GROUPS = [
     label: 'Data & keuangan',
     items: [
       { label: 'Leads', to: D.leads, icon: 'filter' },
-      { label: 'Klien', to: D.clients, icon: 'users' },
       { label: 'Keuangan', to: D.finance, icon: 'wallet' },
       { label: 'Promo', to: D.promos, icon: 'tag' },
       { label: 'Kalender', to: D.calendar, icon: 'calendar' },
