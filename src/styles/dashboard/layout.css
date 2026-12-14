@@ -48,8 +48,7 @@
   line-height: 1.45;
 }
 
-.dash .row-actions,
-.dash .page-head__actions {
+.dash .row-actions {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
@@ -76,8 +75,8 @@
   padding: 16px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: var(--bg);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  background: var(--surface-grad);
+  box-shadow: var(--shadow-soft);
 }
 
 .dash .panel__head {
@@ -125,14 +124,14 @@
   padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: var(--bg);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  background: var(--surface-grad);
+  box-shadow: var(--shadow-soft);
 }
 
 .dash .stat--accent,
 .dash .overview__stats .stat--accent {
-  border-color: #bfdbfe;
-  background: #eff6ff;
+  border-color: var(--action-blue-border-hover);
+  background: var(--action-blue-bg);
   box-shadow: none;
 }
 
@@ -165,7 +164,20 @@
   padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: var(--bg-secondary);
+  background: var(--surface-grad);
+}
+
+.dash .mini-stat__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-block-size: 18px;
+}
+
+.dash .mini-stat__icon {
+  flex: 0 0 auto;
+  color: var(--accent);
 }
 
 .dash .mini-stat span {
@@ -185,7 +197,7 @@
   padding: 24px 16px;
   border: 1px dashed var(--border);
   border-radius: 10px;
-  background: var(--bg);
+  background: var(--surface-grad);
 }
 
 .dash .empty-state__title {

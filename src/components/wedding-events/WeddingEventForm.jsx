@@ -1,6 +1,7 @@
 import Field from '../Field.jsx'
 import ImageUpload from '../ImageUpload.jsx'
-import { COVER_IMAGE, emptyLink } from './weddingEventUtils.js'
+import SubmitButton from '../SubmitButton.jsx'
+import { COVER_IMAGE, emptyLink } from '../../utils/weddingEventUtils.js'
 
 /** Form panel for creating or editing a wedding event public link page. */
 export default function WeddingEventForm({
@@ -23,7 +24,7 @@ export default function WeddingEventForm({
           <h2 className="panel__title" id="wedding-event-form-title">
             {editingId ? 'Edit halaman acara' : 'Tambah halaman acara'}
           </h2>
-          <p className="panel__note">Cover menggunakan desain Waktu Foto.</p>
+          <p className="panel__note">Cover menggunakan desain Masa Poto.</p>
         </div>
       </div>
       <div className="wedding-event-admin__cover">
@@ -140,9 +141,9 @@ export default function WeddingEventForm({
         {error && <p className="field__error" role="alert">{error}</p>}
         {feedback && <p className="saved-flag" role="status">{feedback}</p>}
         <div className="panel__actions">
-          <button className="btn" type="submit" disabled={saving}>
-            {saving ? 'Menyimpan…' : editingId ? 'Simpan perubahan' : 'Buat halaman publik'}
-          </button>
+          <SubmitButton loading={saving}>
+            {editingId ? 'Simpan perubahan' : 'Buat halaman publik'}
+          </SubmitButton>
           {editingId && (
             <button className="btn btn--ghost" type="button" onClick={onReset}>
               Batal

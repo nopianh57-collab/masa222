@@ -9,12 +9,15 @@ import FieldGrid from '../components/FieldGrid.jsx'
 import MiniStats from '../components/MiniStats.jsx'
 import PageHead from '../components/PageHead.jsx'
 import ImageUpload from '../components/ImageUpload.jsx'
+import SubmitButton from '../components/SubmitButton.jsx'
 import { DASHBOARD_PATHS as D, dashboardPath } from '../routes/paths.js'
 
 export default function Profile() {
   const { profile, setProfile, orders } = useStore()
   const [draft, setDraft] = useState(profile)
   const [saved, setSaved] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
 
   usePageTitle('Profil')
 
@@ -26,14 +29,22 @@ export default function Profile() {
     .join('')
     .toUpperCase()
 
-  function handleSave(event) {
+  async function handleSave(event) {
     event.preventDefault()
     if (!event.currentTarget.checkValidity()) {
       event.currentTarget.querySelector(':invalid')?.focus()
       return
     }
-    setProfile(draft)
-    setSaved(true)
+    setError('')
+    setSaving(true)
+    try {
+      await setProfile(draft)
+      setSaved(true)
+    } catch (saveError) {
+      setError(saveError?.message || 'Profil gagal disimpan.')
+    } finally {
+      setSaving(false)
+    }
   }
 
   function handleCancel() {
@@ -59,7 +70,7 @@ export default function Profile() {
       <div className="profile">
         <section className="profile__card" aria-label="Akun">
           {profile.logo ? (
-            <img className="avatar avatar--logo" src={profile.logo} alt="Logo Waktu Foto" />
+            <img className="avatar avatar--logo" src={profile.logo} alt="Logo Masa Poto" />
           ) : (
             <div className="avatar" aria-hidden="true">
               {initials}
@@ -148,13 +159,16 @@ export default function Profile() {
               hint="PNG transparan untuk hasil tanda tangan paling rapi."
             />
           </FieldGrid>
+          {error && (
+            <p className="field__error" role="alert">
+              {error}
+            </p>
+          )}
           <div className="panel__actions">
-            <button type="button" className="btn btn--ghost" onClick={handleCancel}>
+            <button type="button" className="btn btn--ghost" onClick={handleCancel} disabled={saving}>
               Batal
             </button>
-            <button type="submit" className="btn">
-              Simpan perubahan
-            </button>
+            <SubmitButton loading={saving} loadingLabel="Menyimpan…">Simpan perubahan</SubmitButton>
             {saved && (
               <span className="saved-flag" role="status" aria-live="polite">
                 Tersimpan

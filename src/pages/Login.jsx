@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useStore } from '../context/StoreContext.jsx'
 import usePageTitle from '../hooks/usePageTitle.js'
+import SubmitButton from '../components/SubmitButton.jsx'
 import { DASHBOARD_PATHS } from '../routes/paths.js'
 
 export default function Login() {
@@ -110,9 +111,9 @@ export default function Login() {
               required
             />
           </p>
-          <button type="submit" className="btn btn--block" disabled={busy}>
-            {busy ? 'Memproses…' : mode === 'signup' ? 'Daftar' : 'Masuk'}
-          </button>
+          <SubmitButton className="btn btn--block" loading={busy} loadingLabel="Memproses…">
+            {mode === 'signup' ? 'Daftar' : 'Masuk'}
+          </SubmitButton>
         </form>
 
         <button

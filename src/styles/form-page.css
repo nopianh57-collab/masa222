@@ -1,0 +1,95 @@
+/* ==========================================================================
+   FormPage & modal detail.
+   - `.form-page`  : halaman penuh untuk form tambah/ubah (pengganti modal).
+   - `.detail-*`   : garis pemisah antar seksi di modal detail.
+   ========================================================================== */
+
+/* --- Halaman form penuh --- */
+.form-page__card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.form-page__body {
+  padding: 28px;
+}
+
+.form-page__error {
+  margin: 0 28px 12px;
+}
+
+.form-page__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 28px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.form-page__body .field-grid {
+  margin: 0;
+}
+
+/* --- Halaman detail penuh (pengganti modal detail) --- */
+.detail-page__card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.detail-page__body {
+  padding: 28px;
+}
+
+.detail-page__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 28px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+/* --- Modal detail: pemisah antar seksi lebih tegas --- */
+.detail-section + .detail-section {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.detail-section h3 {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+@media (max-width: 640px) {
+  .form-page__body {
+    padding: 18px;
+  }
+
+  .form-page__error {
+    margin-inline: 18px;
+  }
+
+  .form-page__footer {
+    padding: 14px 18px;
+  }
+
+  .form-page__footer .btn {
+    flex: 1 1 auto;
+  }
+
+  .detail-page__body {
+    padding: 18px;
+  }
+
+  .detail-page__footer {
+    padding: 14px 18px;
+  }
+
+  .detail-page__footer .btn {
+    flex: 1 1 auto;
+  }
+}

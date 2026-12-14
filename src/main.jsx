@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App.jsx'
 import { StoreProvider } from './context/StoreContext.jsx'
+import { FeedbackProvider } from './components/FeedbackProvider.jsx'
 import './styles/global.css'
 import './styles/ui-components.css'
 
@@ -10,7 +11,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
       <StoreProvider>
-        <App />
+        <FeedbackProvider>
+          <App />
+        </FeedbackProvider>
       </StoreProvider>
     </BrowserRouter>
   </React.StrictMode>,

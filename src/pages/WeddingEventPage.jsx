@@ -58,7 +58,7 @@ export default function WeddingEventPage() {
           alt={`Cover acara ${eventPage.groom_name} dan ${eventPage.bride_name}`}
         />
         <header className="wedding-event-page__intro">
-          <p>Waktu Foto</p>
+          <p>Masa Poto</p>
           <h1 id="wedding-event-title">{eventPage.groom_name} <span>&amp;</span> {eventPage.bride_name}</h1>
           <span>Kenangan hari bahagia</span>
         </header>
@@ -88,7 +88,7 @@ export default function WeddingEventPage() {
           ))}
         </nav>
         <footer className="wedding-event-page__footer">
-          <nav className="wedding-event-page__contacts" aria-label="Kontak Waktu Foto">
+          <nav className="wedding-event-page__contacts" aria-label="Kontak Masa Poto">
             <a href={waLink()} target="_blank" rel="noreferrer">
               WhatsApp Admin {ADMIN_WA_DISPLAY}
             </a>
@@ -96,7 +96,7 @@ export default function WeddingEventPage() {
               Instagram @waktufoto
             </a>
           </nav>
-          <Link to="/">Waktu Foto</Link>
+          <Link to="/">Masa Poto</Link>
         </footer>
       </div>
     </section>

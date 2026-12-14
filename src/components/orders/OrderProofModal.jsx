@@ -1,5 +1,5 @@
 import ModalShell from '../ModalShell.jsx'
-import { ORDER_PENDING } from './orderUtils.jsx'
+import { ORDER_PENDING } from '../../utils/orderUtils.jsx'
 
 /** Modal for inspecting payment proof image and approving pending orders. */
 export default function OrderProofModal({ preview, onClose, onApprove }) {
@@ -13,7 +13,7 @@ export default function OrderProofModal({ preview, onClose, onApprove }) {
       {preview && (
         <div className="modal__body">
           <h2 id="proof-dialog-title" className="modal__title">
-            Bukti transfer â€” {preview.id}
+            Bukti transfer — {preview.id}
           </h2>
           <img className="proof-full" src={preview.proof} alt={`Bukti transfer ${preview.id}`} />
           <div className="modal__actions">

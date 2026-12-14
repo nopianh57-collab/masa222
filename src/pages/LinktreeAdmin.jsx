@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Field from '../components/Field.jsx'
+import { useFeedback } from '../components/FeedbackProvider.jsx'
 import PageHead from '../components/PageHead.jsx'
+import SubmitButton from '../components/SubmitButton.jsx'
 import { useStore } from '../context/StoreContext.jsx'
 import usePageTitle from '../hooks/usePageTitle.js'
 import { PUBLIC_PATHS } from '../routes/paths.js'
@@ -16,6 +18,7 @@ const emptyForm = (sortOrder = 0) => ({
 
 export default function LinktreeAdmin() {
   const { linktreeLinks, saveLinktreeLink, deleteLinktreeLink } = useStore()
+  const { confirm } = useFeedback()
   const [form, setForm] = useState(() => emptyForm(linktreeLinks.length))
   const [editingId, setEditingId] = useState(null)
   const [saving, setSaving] = useState(false)
@@ -77,7 +80,13 @@ export default function LinktreeAdmin() {
   }
 
   async function handleDelete(link) {
-    if (!window.confirm(`Hapus tautan “${link.title}”?`)) return
+    const ok = await confirm({
+      title: 'Hapus tautan?',
+      description: `Tautan “${link.title}” akan dihapus permanen.`,
+      confirmLabel: 'Hapus',
+      tone: 'danger',
+    })
+    if (!ok) return
     setFeedback('')
     setError('')
     try {
@@ -166,9 +175,9 @@ export default function LinktreeAdmin() {
           {error && <p className="field__error" role="alert">{error}</p>}
           {feedback && <p className="saved-flag" role="status">{feedback}</p>}
           <div className="panel__actions">
-            <button className="btn" type="submit" disabled={saving}>
-              {saving ? 'Menyimpan…' : editingId ? 'Simpan perubahan' : 'Tambah tautan'}
-            </button>
+            <SubmitButton loading={saving}>
+              {editingId ? 'Simpan perubahan' : 'Tambah tautan'}
+            </SubmitButton>
             {editingId && (
               <button className="btn btn--ghost" type="button" onClick={resetForm}>
                 Batal

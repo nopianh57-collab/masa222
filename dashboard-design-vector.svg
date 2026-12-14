@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 840" width="1280" height="840" role="img" aria-label="Sistem desain dashboard Masa Poto - dasar putih, gradasi solid, tanpa transparansi" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <linearGradient id="pageGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#fbfcfe"/>
+      <stop offset="1" stop-color="#f6f8fb"/>
+    </linearGradient>
+    <linearGradient id="surfaceGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#fafbfd"/>
+    </linearGradient>
+    <linearGradient id="chipGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef3ff"/>
+      <stop offset="1" stop-color="#e5ecfd"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <clipPath id="tableClip">
+      <rect x="64" y="508" width="560" height="180" rx="10"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1280" height="840" fill="url(#pageGrad)"/>
+
+  <text x="64" y="64" font-size="30" font-weight="700" fill="#0f172a">Masa Poto — Sistem Desain Dashboard</text>
+  <text x="64" y="92" font-size="13.5" fill="#64748b">Dasar putih bening · tanpa warna transparan · gradasi solid dan halus · hasil vektor skalabel</text>
+  <line x1="64" y1="112" x2="1216" y2="112" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- ===== Kolom kiri: permukaan, gradasi, tabel ===== -->
+  <text x="64" y="160" font-size="11" font-weight="700" letter-spacing="1.2" fill="#64748b">PERMUKAAN &amp; GRADASI SOLID</text>
+
+  <rect x="64" y="176" width="272" height="132" rx="12" fill="url(#surfaceGrad)" stroke="#e2e8f0"/>
+  <text x="88" y="216" font-size="16" font-weight="600" fill="#0f172a">Panel</text>
+  <text x="88" y="240" font-size="11.5" fill="#64748b">linear-gradient(180deg,</text>
+  <text x="88" y="256" font-size="11.5" fill="#64748b">#ffffff, #fafbfd)</text>
+  <text x="88" y="284" font-size="11" fill="#94a3b8">border 1px #e2e8f0 · radius 12</text>
+
+  <rect x="352" y="176" width="272" height="132" rx="12" fill="url(#surfaceGrad)" stroke="#e2e8f0"/>
+  <text x="376" y="216" font-size="13" font-weight="600" fill="#64748b">Total pesanan</text>
+  <text x="376" y="252" font-size="24" font-weight="700" fill="#0f172a">128</text>
+  <text x="376" y="284" font-size="11" fill="#94a3b8">tabular-nums · #0f172a</text>
+
+  <rect x="64" y="324" width="272" height="132" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="88" y="364" font-size="13" font-weight="600" fill="#1e40af">Pendapatan</text>
+  <text x="88" y="400" font-size="24" font-weight="700" fill="#2563eb">Rp 42,8 jt</text>
+  <text x="88" y="432" font-size="11" fill="#3b6fd6">kartu aksen · #eff6ff / #bfdbfe</text>
+
+  <rect x="352" y="324" width="272" height="132" rx="12" fill="url(#surfaceGrad)" stroke="#e2e8f0"/>
+  <text x="376" y="364" font-size="16" font-weight="600" fill="#0f172a">Chip hitung</text>
+  <rect x="376" y="382" width="64" height="26" rx="13" fill="url(#chipGrad)" stroke="#c7d7fb"/>
+  <text x="408" y="400" font-size="12" font-weight="700" fill="#2563eb" text-anchor="middle">12</text>
+  <text x="452" y="400" font-size="12" fill="#64748b">notifikasi baru</text>
+  <text x="376" y="432" font-size="11" fill="#94a3b8">pill · gradasi #eef3ff → #e5ecfd</text>
+
+  <text x="64" y="492" font-size="11" font-weight="700" letter-spacing="1.2" fill="#64748b">TABEL</text>
+  <g clip-path="url(#tableClip)">
+    <rect x="64" y="508" width="560" height="36" fill="#f8fafc"/>
+    <line x1="268" y1="544" x2="268" y2="688" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="424" y1="544" x2="424" y2="688" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="64" y1="580" x2="624" y2="580" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="64" y1="616" x2="624" y2="616" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="64" y1="652" x2="624" y2="652" stroke="#e2e8f0" stroke-width="1"/>
+  </g>
+  <rect x="64" y="508" width="560" height="180" rx="10" fill="none" stroke="#e2e8f0"/>
+  <text x="88" y="531" font-size="10.5" font-weight="600" letter-spacing="1" fill="#64748b">INVOICE</text>
+  <text x="288" y="531" font-size="10.5" font-weight="600" letter-spacing="1" fill="#64748b">KLIEN</text>
+  <text x="608" y="531" font-size="10.5" font-weight="600" letter-spacing="1" fill="#64748b" text-anchor="end">TOTAL</text>
+  <text x="88" y="567" font-size="12.5" fill="#0f172a">INV-2026-014</text>
+  <text x="288" y="567" font-size="12.5" fill="#0f172a">Anugerah Wedding</text>
+  <text x="608" y="567" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="end">Rp 12.500.000</text>
+  <text x="88" y="603" font-size="12.5" fill="#0f172a">INV-2026-015</text>
+  <text x="288" y="603" font-size="12.5" fill="#0f172a">Bagas &amp; Rani</text>
+  <text x="608" y="603" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="end">Rp 8.250.000</text>
+  <text x="88" y="639" font-size="12.5" fill="#0f172a">INV-2026-016</text>
+  <text x="288" y="639" font-size="12.5" fill="#0f172a">Citra Studio</text>
+  <text x="608" y="639" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="end">Rp 15.750.000</text>
+  <text x="88" y="675" font-size="12.5" fill="#0f172a">INV-2026-017</text>
+  <text x="288" y="675" font-size="12.5" fill="#0f172a">Duta Foto</text>
+  <text x="608" y="675" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="end">Rp 6.000.000</text>
+
+  <!-- ===== Kolom kanan: palet, tipografi, aksi ===== -->
+  <text x="664" y="160" font-size="11" font-weight="700" letter-spacing="1.2" fill="#64748b">PALET PADAT (100% OPASITAS)</text>
+
+  <rect x="664" y="176" width="176" height="52" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="664" y="246" font-size="12" font-weight="600" fill="#0f172a">Putih dasar</text>
+  <text x="664" y="262" font-size="11" fill="#64748b">#ffffff</text>
+  <rect x="852" y="176" width="176" height="52" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="852" y="246" font-size="12" font-weight="600" fill="#0f172a">Permukaan sekunder</text>
+  <text x="852" y="262" font-size="11" fill="#64748b">#f8fafc</text>
+  <rect x="1040" y="176" width="176" height="52" rx="10" fill="#e2e8f0"/>
+  <text x="1040" y="246" font-size="12" font-weight="600" fill="#0f172a">Garis / border</text>
+  <text x="1040" y="262" font-size="11" fill="#64748b">#e2e8f0</text>
+
+  <rect x="664" y="288" width="176" height="52" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="664" y="358" font-size="12" font-weight="600" fill="#0f172a">Aksen lembut</text>
+  <text x="664" y="374" font-size="11" fill="#64748b">#eff6ff</text>
+  <rect x="852" y="288" width="176" height="52" rx="10" fill="#e5ecfd"/>
+  <text x="852" y="358" font-size="12" font-weight="600" fill="#0f172a">Chip</text>
+  <text x="852" y="374" font-size="11" fill="#64748b">#e5ecfd</text>
+  <rect x="1040" y="288" width="176" height="52" rx="10" fill="#2563eb"/>
+  <text x="1040" y="358" font-size="12" font-weight="600" fill="#0f172a">Aksen</text>
+  <text x="1040" y="374" font-size="11" fill="#64748b">#2563eb · teks #0f172a</text>
+
+  <text x="664" y="412" font-size="11" font-weight="700" letter-spacing="1.2" fill="#64748b">TIPOGRAFI &amp; AKSI</text>
+  <text x="664" y="448" font-size="22" font-weight="700" fill="#0f172a">Judul Halaman</text>
+  <text x="664" y="474" font-size="13" fill="#64748b">Teks isi 12.5px · #64748b · line-height 1.45 · tetap rapi di semua lebar.</text>
+  <line x1="664" y1="496" x2="1216" y2="496" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="664" y="514" width="168" height="46" rx="10" fill="url(#accentGrad)"/>
+  <text x="748" y="542" font-size="13.5" font-weight="600" fill="#ffffff" text-anchor="middle">Simpan</text>
+  <rect x="852" y="514" width="168" height="46" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="936" y="542" font-size="13.5" font-weight="600" fill="#0f172a" text-anchor="middle">Batal</text>
+  <rect x="1040" y="514" width="176" height="46" rx="10" fill="url(#surfaceGrad)" stroke="#bfdbfe"/>
+  <text x="1128" y="542" font-size="13.5" font-weight="600" fill="#2563eb" text-anchor="middle">Lihat detail</text>
+
+  <!-- ===== Catatan kaki ===== -->
+  <line x1="64" y1="744" x2="1216" y2="744" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="64" y="776" font-size="13" fill="#0f172a">Verifikasi: seluruh elemen 100% padat — tanpa rgba(), transparent, maupun opacity di bawah 1.</text>
+  <text x="64" y="798" font-size="12" fill="#64748b">Format SVG (vektor murni) — dapat diperbesar kapan pun tanpa kehilangan ketajaman.</text>
+  <text x="1216" y="776" font-size="12" fill="#64748b" text-anchor="end">Masa Poto · Dashboard</text>
+</svg>
