@@ -31,7 +31,7 @@ export default function TemplatePreviewPanel({
           >
             {templates.map((template) => (
               <option key={template.id} value={template.id}>
-                {template.title} — {templateTypeLabel(template.type)}
+                {template.title} · {templateTypeLabel(template.type)}
               </option>
             ))}
           </select>
@@ -46,7 +46,7 @@ export default function TemplatePreviewPanel({
             >
               {orders.map((order) => (
                 <option key={order.id} value={order.id}>
-                  {order.id} — {order.customer?.name || 'Pelanggan'}
+                  {order.id} · {order.customer?.name || 'Pelanggan'}
                 </option>
               ))}
             </select>

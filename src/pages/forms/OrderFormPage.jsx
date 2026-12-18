@@ -379,7 +379,7 @@ export default function OrderFormPage() {
               <option value="">Isi manual / klien baru</option>
               {clients.map((client) => (
                 <option key={client.id} value={client.id}>
-                  {client.name} — {client.phone}
+                  {client.name} · {client.phone}
                 </option>
               ))}
             </select>
@@ -533,7 +533,7 @@ export default function OrderFormPage() {
               <option value="">Tanpa promo</option>
               {promoOptions.map((item) => (
                 <option key={item.id} value={item.code}>
-                  {item.code} — {item.name || 'Promo'} ({formatPrice(item.discount)})
+                  {item.code} · {item.name || 'Promo'} ({formatPrice(item.discount)})
                 </option>
               ))}
               {promo.code &&

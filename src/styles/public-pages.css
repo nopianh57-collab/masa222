@@ -1306,9 +1306,7 @@
   padding: 7px 12px;
   border: 0;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--bg) 86%, transparent);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
   color: var(--text);
   font-size: 13px;
   font-weight: 500;

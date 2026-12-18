@@ -231,7 +231,7 @@ export default function Paket() {
           <section
             className="catalog-group pf-reveal"
             key={group.id}
-            aria-label={`${group.eyebrow} — ${group.label}`}
+            aria-label={`${group.eyebrow}, ${group.label}`}
           >
             <header className="catalog-group__head">
               <p className="wf-lbl">{group.eyebrow}</p>

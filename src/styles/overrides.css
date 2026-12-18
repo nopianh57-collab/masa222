@@ -1988,8 +1988,9 @@
 }
 
 .settlement-chat__stage {
-  overflow: auto;
-  overscroll-behavior: contain;
+  /* Bukan scroll container: biar wheel/gestur tidak tertahan di sini.
+     Scroll ditangani oleh .modal__body. */
+  overflow: visible;
   padding: 20px;
   border-radius: 12px;
   background: var(--bg-secondary);

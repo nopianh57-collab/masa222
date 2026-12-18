@@ -41,7 +41,7 @@ function WorkCard({ project, number }) {
     <article className="wf-card wf-reveal">
       <Link to={`/proyek/${project.id}`} aria-label={`Lihat Acara ${project.name}`}>
         <span className="wf-card__img">
-          <img src={project.image} alt={`${project.name} — ${project.tagline}`} loading="lazy" />
+          <img src={project.image} alt={`${project.name}, ${project.tagline}`} loading="lazy" />
         </span>
         <span className="wf-card__meta">
           <span className="wf-card__name">{project.name}</span>
@@ -199,10 +199,7 @@ export default function Home() {
       <section className="wf-hero" ref={heroRef} aria-labelledby="wf-hero-title">
         <div className="wf-hero__stick">
           <div className="wf-hero__head">
-            <p className="wf-eyebrow">
-              <span className="wf-dot" aria-hidden="true" />
-              Wedding photography · Masa Poto
-            </p>
+            <p className="wf-eyebrow">Wedding photography · Masa Poto</p>
             <h1 className="wf-hero__title" id="wf-hero-title">
               <span className="wf-line-mask">
                 <span>Momen wedding.</span>
@@ -216,7 +213,7 @@ export default function Home() {
             </h1>
             <div className="wf-hero__cta">
               <Link className="wf-btn wf-btn--ink" to="/paket#wedding-standard">
-                Pilih paket Wedding <i aria-hidden="true">→</i>
+                Pilih paket Wedding
               </Link>
               <span className="wf-hero__note">
                 1 Photographer · 1 Assist · Concept consultation · Foto &amp; video terpilih
@@ -278,7 +275,7 @@ export default function Home() {
       </section>
 
       <section className="wf-about" aria-labelledby="wf-about-title">
-        <p className="wf-lbl wf-reveal">Masa Poto — Photography &amp; Videography</p>
+        <p className="wf-lbl wf-reveal">Masa Poto · Photography &amp; Videography</p>
         <h2 className="wf-about__text" id="wf-about-title">
           <span className="wf-line-mask wf-reveal">
             <span>Setiap momen berjalan dengan caranya sendiri.</span>
@@ -298,7 +295,7 @@ export default function Home() {
             Dokumentasi pilihan.
           </h2>
           <Link className="wf-btn wf-btn--line" to="/proyek">
-            Semua Acara <i aria-hidden="true">→</i>
+            Semua Acara
           </Link>
         </div>
         <div className="wf-cards">
@@ -348,7 +345,7 @@ export default function Home() {
         </p>
         <div className="wf-cta__btns wf-reveal">
           <Link className="wf-btn wf-btn--ink wf-btn--big" to="/paket">
-            Pilih paket <i aria-hidden="true">→</i>
+            Pilih paket
           </Link>
           <a
             className="wf-cta__mail"

@@ -37,7 +37,7 @@ export default function PackageCard({
       id={product.id}
     >
       <div className="wf-package__img">
-        <img src={product.image} alt={`${product.name} — ${product.tagline}`} loading="lazy" />
+        <img src={product.image} alt={`${product.name}, ${product.tagline}`} loading="lazy" />
       </div>
       <div className="wf-package__body">
         <p className="wf-lbl">{product.eyebrow}</p>
@@ -55,7 +55,7 @@ export default function PackageCard({
                 aria-pressed={selected}
                 onClick={() => onOrder(product, true)}
               >
-                {selected ? 'Dipilih · checkout' : 'Pilih & checkout'} <i aria-hidden="true">→</i>
+                {selected ? 'Dipilih · checkout' : 'Pilih & checkout'}
               </button>
             </div>
           )}

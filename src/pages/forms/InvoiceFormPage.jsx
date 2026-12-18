@@ -198,7 +198,7 @@ export default function InvoiceFormPage() {
                   value={draft.clientId}
                   onChange={(event) => applyClient(event.target.value)}
                 >
-                  <option value="">— Pilih pelanggan —</option>
+                  <option value="">Pilih pelanggan</option>
                   {clients.map((client) => (
                     <option key={client.id} value={client.id}>
                       {client.name}

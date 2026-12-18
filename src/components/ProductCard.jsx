@@ -32,7 +32,7 @@ export default function ProductCard({
       <img
         className="tile__media"
         src={product.image}
-        alt={`${product.name} — ${product.tagline}`}
+        alt={`${product.name}, ${product.tagline}`}
         width="1260"
         height="580"
         loading={priority ? 'eager' : 'lazy'}

@@ -504,25 +504,45 @@
   z-index: 2;
 }
 
+/* Tombol 24px memenuhi target minimum WCAG 2.2; bulatan 10px digambar di
+   ::before supaya area ketuk tidak ikut membesar secara visual. */
 .hero-slider__dot {
-  width: 10px;
-  height: 10px;
+  position: relative;
+  inline-size: 24px;
+  block-size: 24px;
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: 0;
   border: none;
   border-radius: 50%;
-  background: rgb(255 255 255 / 50%);
+  background: transparent;
   cursor: pointer;
-  transition: background var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+
+.hero-slider__dot::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 50%);
+  transition:
+    background var(--dur-base) var(--ease-out),
+    scale var(--dur-fast) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .hero-slider__dot:hover {
+  .hero-slider__dot:hover::before {
     background: rgb(255 255 255 / 80%);
   }
 }
 
-.hero-slider__dot--active {
+.hero-slider__dot--active::before {
   background: #fff;
-  transform: scale(1.2);
+  scale: 1.2;
+}
+
+.hero-slider__dot:active::before {
+  scale: 0.85;
 }
 
 .hero-slider__dot:focus-visible {
@@ -553,9 +573,8 @@
     right: 8px;
   }
 
-  .hero-slider__dot {
-    width: 8px;
-    height: 8px;
+  .hero-slider__dot::before {
+    inset: 8px;
   }
 
   .hero-slider__overlay {

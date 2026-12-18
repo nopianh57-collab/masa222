@@ -145,7 +145,7 @@ export function buildOrderDetailSections(detail, detailWaText) {
         label: new Date(entry.at).toLocaleString('id-ID'),
         value: `${entry.channel ?? 'WhatsApp'}${entry.by ? ` · ${entry.by}` : ''}${
           entry.amount ? ` · ${formatPrice(entry.amount)}` : ''
-        }${entry.text ? ` — ${entry.text}` : ''}`,
+        }${entry.text ? ` · ${entry.text}` : ''}`,
       })),
       empty: 'Belum ada chat pelunasan.',
     },

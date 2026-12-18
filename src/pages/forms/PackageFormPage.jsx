@@ -133,7 +133,7 @@ export default function PackageFormPage() {
             type="text"
             value={draft.tagline ?? ''}
             onChange={(event) => update({ tagline: event.target.value })}
-            placeholder="Contoh: PRE-WEDDING SESSION — GOLD"
+            placeholder="Contoh: PRE-WEDDING SESSION · GOLD"
           />
         </Field>
 

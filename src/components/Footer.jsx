@@ -36,7 +36,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer__inner">
         <p className="footer__note">
-          {BUSINESS_NAME} — hadir di momen yang ingin Anda simpan.
+          {BUSINESS_NAME} · hadir di momen yang ingin Anda simpan.
         </p>
         <div className="footer__cols">
           {columns.map((col) => (

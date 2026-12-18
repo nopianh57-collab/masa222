@@ -13,7 +13,7 @@ function ProjectGridCard({ project, index, priority = false }) {
       <Link to={`${PUBLIC_PATHS.projects}/${project.id}`}>
         <img
           src={project.image}
-          alt={`${project.name} — ${project.tagline}`}
+          alt={`${project.name}, ${project.tagline}`}
           loading={priority ? 'eager' : 'lazy'}
           fetchpriority={priority ? 'high' : undefined}
         />

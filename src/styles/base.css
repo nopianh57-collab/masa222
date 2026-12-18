@@ -72,6 +72,17 @@ button:active:not(:disabled),
   scale: 0.97;
 }
 
+/* Kontrol nonaktif memberi tahu kursor bahwa aksinya tidak tersedia. */
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled,
+[role='button'][aria-disabled='true'],
+a[aria-disabled='true'],
+summary[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
 :where(nav, nav ul, .toolbar, .row-actions, .table-actions) {
   flex-wrap: wrap;
 }

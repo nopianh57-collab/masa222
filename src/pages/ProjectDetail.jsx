@@ -37,7 +37,7 @@ export default function ProjectDetail() {
         <img
           className="pd-hero__img pf-reveal"
           src={project.image}
-          alt={`${project.name} — ${project.summary}`}
+          alt={`${project.name}, ${project.summary}`}
           fetchpriority="high"
         />
       </section>
@@ -75,7 +75,7 @@ export default function ProjectDetail() {
                   className="gallery__item pf-reveal"
                   style={{ '--pf-i': index % 3 }}
                 >
-                  <img src={image} alt={`${project.name} — foto ${index + 1}`} loading="lazy" />
+                  <img src={image} alt={`${project.name}, foto ${index + 1}`} loading="lazy" />
                   <figcaption>
                     {project.name} · {project.category}
                   </figcaption>

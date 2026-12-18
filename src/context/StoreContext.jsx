@@ -271,6 +271,23 @@ export function StoreProvider({ children }) {
   const settingsRef = useRef(settings)
   settingsRef.current = settings
 
+  const [loadErrors, setLoadErrors] = useState({})
+
+  // Kegagalan muat dicatat per tabel supaya dashboard bisa menampilkan
+  // banner error, bukan menyamar sebagai empty state "belum ada data".
+  const recordLoad = useCallback((table, error) => {
+    setLoadErrors((prev) => {
+      const next = { ...prev }
+      if (error) {
+        logError(table, error)
+        next[table] = true
+      } else {
+        delete next[table]
+      }
+      return next
+    })
+  }, [])
+
   // Public catalog is readable without a session; admin data is loaded on auth.
   const applySession = useCallback(async (session) => {
     setAuth({ user: mapUser(session?.user) })
@@ -281,6 +298,7 @@ export function StoreProvider({ children }) {
       setExpenses([])
       setLeads([])
       setTemplates([])
+      setLoadErrors({})
       setSettingsState(withAssetUrls(DEFAULT_SETTINGS))
       setProfile(DEFAULT_PROFILE)
       return
@@ -306,20 +324,20 @@ export function StoreProvider({ children }) {
       ['templates', templateRes, setTemplates, DEFAULT_TEMPLATES],
     ]
     privateTables.forEach(([table, result, setter, fallback]) => {
-      if (result.error) logError(table, result.error)
-      else setter(asList(result.data, fallback))
+      recordLoad(table, result.error)
+      if (!result.error) setter(asList(result.data, fallback))
     })
 
-    if (settingsRes.error) logError('app_settings', settingsRes.error)
-    else if (settingsRes.data) {
+    recordLoad('app_settings', settingsRes.error)
+    if (!settingsRes.error && settingsRes.data) {
       setSettingsState(withAssetUrls(settingsRes.data.data ?? DEFAULT_SETTINGS))
     }
 
-    if (linktreeRes.error) logError('linktree_links', linktreeRes.error)
-    else setLinktreeLinks(linktreeRes.data ?? [])
+    recordLoad('linktree_links', linktreeRes.error)
+    if (!linktreeRes.error) setLinktreeLinks(linktreeRes.data ?? [])
 
-    if (profileRes.error) logError('profiles', profileRes.error)
-    else if (profileRes.data?.data) setProfile(profileRes.data.data)
+    recordLoad('profiles', profileRes.error)
+    if (!profileRes.error && profileRes.data?.data) setProfile(profileRes.data.data)
     else {
       const user = mapUser(session.user)
       setProfile({
@@ -328,7 +346,7 @@ export function StoreProvider({ children }) {
         joinedAt: new Date().toISOString().slice(0, 10),
       })
     }
-  }, [])
+  }, [recordLoad])
 
   useEffect(() => {
     let active = true
@@ -345,11 +363,11 @@ export function StoreProvider({ children }) {
         ])
 
       if (active) {
-        if (productRes.error) logError('products', productRes.error)
-        if (projectRes.error) logError('projects', projectRes.error)
-        if (catalogRes.error) logError('catalog_pages', catalogRes.error)
-        if (catalogPackagesRes.error) logError('catalog_packages', catalogPackagesRes.error)
-        if (promosRes.error) logError('promos', promosRes.error)
+        recordLoad('products', productRes.error)
+        recordLoad('projects', projectRes.error)
+        recordLoad('catalog_pages', catalogRes.error)
+        recordLoad('catalog_packages', catalogPackagesRes.error)
+        recordLoad('promos', promosRes.error)
         if (!promosRes.error) {
           setPromos((promosRes.data ?? []).map(mapPromo))
         }
@@ -364,8 +382,8 @@ export function StoreProvider({ children }) {
             ? DEFAULT_CATALOG_PACKAGES
             : catalogPackagesRes.data.map(mapCatalogPackage),
         )
+        recordLoad('linktree_links', linktreeRes.error)
         if (linktreeRes.error) {
-          logError('linktree_links', linktreeRes.error)
           setLinktreeLinks(DEFAULT_LINKTREE_LINKS)
         } else {
           setLinktreeLinks(linktreeRes.data ?? [])
@@ -404,7 +422,7 @@ export function StoreProvider({ children }) {
       active = false
       subscription.unsubscribe()
     }
-  }, [applySession])
+  }, [applySession, recordLoad])
 
   useEffect(() => {
     try {
@@ -1093,6 +1111,7 @@ export function StoreProvider({ children }) {
       expenses,
       leads,
       loading,
+      loadErrors,
       addToCart,
       updateQty,
       removeFromCart,
@@ -1149,6 +1168,7 @@ export function StoreProvider({ children }) {
       expenses,
       leads,
       loading,
+      loadErrors,
       addToCart,
       updateQty,
       removeFromCart,

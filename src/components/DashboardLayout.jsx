@@ -51,6 +51,23 @@ const NAV_GROUPS = [
   },
 ]
 
+// Label ramah untuk tabel yang gagal dimuat; fallback ke nama tabel mentah.
+const LOAD_ERROR_LABELS = {
+  orders: 'Pesanan',
+  clients: 'Klien',
+  expenses: 'Pengeluaran',
+  leads: 'Leads',
+  templates: 'Template',
+  app_settings: 'Pengaturan',
+  profiles: 'Profil',
+  linktree_links: 'Linktree',
+  products: 'Paket',
+  projects: 'Proyek',
+  catalog_pages: 'Halaman katalog',
+  catalog_packages: 'Paket katalog',
+  promos: 'Promo',
+}
+
 function DashboardNavGroups({ groupClassName, pending, onNavigate }) {
   return NAV_GROUPS.map((group) => (
     <div className={groupClassName} key={group.label}>
@@ -78,7 +95,7 @@ function DashboardNavGroups({ groupClassName, pending, onNavigate }) {
 }
 
 export default function DashboardLayout() {
-  const { auth, logout, orders, settings } = useStore()
+  const { auth, logout, orders, settings, loadErrors } = useStore()
   const navigate = useNavigate()
   const location = useLocation()
   const mobileMenuRef = useRef(null)
@@ -99,6 +116,9 @@ export default function DashboardLayout() {
   const pending = settings.notifications
     ? orders.filter((order) => order.status === 'Menunggu').length
     : 0
+  const failedTables = Object.keys(loadErrors ?? {})
+    .map((table) => LOAD_ERROR_LABELS[table] ?? table)
+    .join(', ')
   const currentMenuItem = NAV_GROUPS.flatMap((group) => group.items).find((item) => {
     const target = item.end ? D.root : dashboardPath(item.to)
     return location.pathname === target || (!item.end && location.pathname.startsWith(`${target}/`))
@@ -177,6 +197,15 @@ export default function DashboardLayout() {
       </aside>
 
       <main id="main" className="dash__content">
+        {failedTables && (
+          <div className="notice notice--error" role="alert">
+            Sebagian data gagal dimuat ({failedTables}). Muat ulang halaman untuk
+            mencoba lagi.{' '}
+            <button type="button" className="btn btn--sm" onClick={() => window.location.reload()}>
+              Muat ulang
+            </button>
+          </div>
+        )}
         <Suspense
           fallback={
             <div className="page">

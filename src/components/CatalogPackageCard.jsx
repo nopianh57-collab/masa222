@@ -26,7 +26,7 @@ export default function CatalogPackageCard({ product, category, className = '', 
             <img
               key={`${index}-${String(src).slice(-24)}`}
               src={src}
-              alt={`${product.tagline} — ${product.name} ${index + 1}`}
+              alt={`${product.tagline}, ${product.name} ${index + 1}`}
               loading="lazy"
             />
           ))}

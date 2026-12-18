@@ -399,13 +399,6 @@ body {
   font-size: 13px;
 }
 
-.wf-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--wf-violet);
-}
-
 .wf-hero__title {
   margin: 22px 0 0;
   font-family: var(--wf-display);
@@ -487,9 +480,7 @@ body {
   justify-self: start;
   padding: 6px 12px;
   border-radius: var(--radius-pill);
-  background: rgb(255 255 255 / 16%);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: rgb(17 18 19 / 72%);
   font-size: 13px;
 }
 

@@ -54,7 +54,7 @@ export default function InvoiceLineItemsEditor({
               <option value="">+ Tambah dari paket…</option>
               {products.map((product) => (
                 <option key={product.id} value={product.id}>
-                  {product.name} — {formatPrice(product.price)}
+                  {product.name} · {formatPrice(product.price)}
                 </option>
               ))}
             </select>

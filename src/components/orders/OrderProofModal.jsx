@@ -13,7 +13,7 @@ export default function OrderProofModal({ preview, onClose, onApprove }) {
       {preview && (
         <div className="modal__body">
           <h2 id="proof-dialog-title" className="modal__title">
-            Bukti transfer — {preview.id}
+            Bukti transfer · {preview.id}
           </h2>
           <img className="proof-full" src={preview.proof} alt={`Bukti transfer ${preview.id}`} />
           <div className="modal__actions">

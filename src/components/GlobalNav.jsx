@@ -33,7 +33,7 @@ export default function GlobalNav() {
   return (
     <header className={`gnav${compact ? ' is-compact' : ''}`}>
       <nav className="gnav__inner" aria-label="Navigasi utama">
-        <Link className="gnav__logo" to={P.home} aria-label={`${BRAND} — beranda`}>
+        <Link className="gnav__logo" to={P.home} aria-label={`${BRAND}, beranda`}>
           <span className="gnav__brand">{BRAND}</span>
         </Link>
 
